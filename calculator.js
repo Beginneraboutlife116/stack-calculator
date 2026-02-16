@@ -11,28 +11,47 @@
  */
 
 export function createCalculator() {
-  let value = 0
-  const undoStack = []
+	let value = 0
+	const undoStack = []
+	const ADD = 'add';
+	const SUBTRACT = 'subtract';
 
-  return {
-    add(n) {
-      // TODO: 請實作
-    },
+	return {
+		add(n) {
+			value += n;
+			undoStack.push({ type: ADD, amount: n });
+		},
 
-    subtract(n) {
-      // TODO: 請實作
-    },
+		subtract(n) {
+			value -= n;
+			undoStack.push({ type: SUBTRACT, amount: n });
+		},
 
-    getValue() {
-      return value
-    },
+		getValue() {
+			return value
+		},
 
-    undo() {
-      // TODO: 請實作
-    },
+		undo() {
+			if (undoStack.length <= 0) return;
 
-    getUndoCount() {
-      return undoStack.length
-    },
-  }
+			const { type, amount } = undoStack.pop();
+
+			switch (type) {
+				case ADD:
+					value -= amount;
+					break;
+
+				case SUBTRACT:
+					value += amount;
+					break;
+
+				default:
+					break;
+			}
+		},
+
+		getUndoCount() {
+			return undoStack.length
+		},
+	}
 }
