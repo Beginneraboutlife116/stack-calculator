@@ -18,13 +18,21 @@ export function createCalculator() {
 
 	return {
 		add(n) {
-			value += n;
-			undoStack.push({ type: ADD, amount: n });
+			const amount = Number(n);
+
+			if (amount && !isNaN(amount)) {
+				value += amount;
+				undoStack.push({ type: ADD, amount });
+			}
 		},
 
 		subtract(n) {
-			value -= n;
-			undoStack.push({ type: SUBTRACT, amount: n });
+			const amount = Number(n);
+
+			if (amount && !isNaN(amount)) {
+				value -= n;
+				undoStack.push({ type: SUBTRACT, amount });
+			}
 		},
 
 		getValue() {
