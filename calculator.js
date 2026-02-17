@@ -30,7 +30,7 @@ export function createCalculator() {
 			const amount = Number(n);
 
 			if (amount && !isNaN(amount)) {
-				value -= n;
+				value -= amount;
 				undoStack.push({ type: SUBTRACT, amount });
 			}
 		},
